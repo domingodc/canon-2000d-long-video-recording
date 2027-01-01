@@ -1,0 +1,123 @@
+# Canon EOS 2000D / Rebel T7: record video longer than 12 and 30 minutes
+
+**[Leer en español](README.es.md)**
+
+Experimental Magic Lantern build for the **Canon EOS 2000D (Rebel T7, Kiss X90, 1500D), firmware 1.2.1 only**. It lets the camera keep recording **one continuous video file** past Canon's two limits:
+
+- the 4 GB file limit, which stops Full HD video after about 11–12 minutes
+- the 29 minutes 59 seconds limit
+
+Canon's firmware is not rewritten. The program loads from the SD card each time the camera starts, and you can undo it (see [Uninstall](#uninstall)).
+
+> [!WARNING]
+> **This can damage your camera. There is no warranty, and you use it at your own risk.**
+> It has been tested on a single camera. Do not use it on firmware 1.3.0 or any version other than 1.2.1. Do not use it for a recording you cannot repeat until you have tested it on your own camera.
+
+## What has been tested
+
+| Test, Full HD at 25 fps | Result |
+|---|---|
+| One file of 43 min 39 s, 14.9 GB (earlier version, v3) | Works. Stopped by hand, every frame readable after the repair |
+| One file of 21 minutes (this version, v4.1) | Works. The camera repaired the file itself, no read errors |
+| A longer recording with v4.1 | In progress. The result will be added here |
+| 8 hours | **Not tested on a camera**, only simulated on a computer |
+| Other frame rates, other cards | Not tested |
+
+In the 43-minute recording the temperature shown by Magic Lantern went from 24 °C to 41 °C, and was levelling off.
+
+## What you need
+
+- A Canon 2000D / Rebel T7 / 1500D with firmware **1.2.1** (menu → *Firmware ver.*).
+  - Older version: update to 1.2.1 with [Canon's official file](https://asia.canon/en/support/0400932902).
+  - Version 1.3.0: stop here. This build will not work, and you should not try to go back to 1.2.1.
+- An SD card formatted as **exFAT**. On a FAT32 card the camera still stops at 4 GB. Tested with one 256 GB card.
+- A USB cable and a computer with [MLinstall](https://github.com/petabyt/mlinstall).
+- For more than about 90 minutes, a mains adapter for the camera (DR-E10 type DC coupler).
+
+Full HD takes about 20 GB per hour.
+
+## Install
+
+1. **Copy everything you want to keep from the SD card.** The next step erases it.
+2. Format the card as **exFAT** on the computer, with the name `EOS_DIGITAL`.
+3. In MLinstall, **Card** tab: under *Card Boot Flags*, press **Enable**.
+4. Take the card out of the computer. Connect the camera by USB **without the card**, switch it on, and in the **USB** tab press **Enable Custom Boot**. This changes one setting inside the camera.
+5. Download the zip from [Releases](../../releases). Extract it to the root of the card, so that `autoexec.bin` and the `ML` folder are at the top level.
+6. Eject the card safely, put it in the camera and switch it on.
+
+In movie mode you should briefly see `Grabacion larga: 8 h` ("long recording: 8 h").
+
+If the camera freezes, take the battery out. Without the card, it starts as a normal Canon.
+
+Step 3 was done with our own script on the test camera. MLinstall says it supports exFAT, but we have not tried that step with it.
+
+> Formatting the card in the camera can remove Magic Lantern. If that happens, repeat steps 3, 5 and 6.
+
+## Use
+
+1. Record as usual. The elapsed time is shown in red at the top of the screen.
+2. Press the record button to stop.
+3. **Wait for `Video arreglado. Ya puedes apagar`** before switching off. Files over 4 GB need their index repaired, and the camera does it at this point.
+
+Start with a test of 1 minute, then one of 20 minutes, then a longer one. Stay near the camera: we stop if it reaches 55 °C or Canon's temperature warning appears. That 55 °C is our own cautious figure, not Canon's.
+
+The longest time allowed depends on the frame rate: 8 h at 24 or 25 fps, 6 h at 30, 4 h at 50 and 3 h at 60. The card may fill up before that.
+
+### Messages on the camera screen
+
+Some messages are only in Spanish for now:
+
+| On screen | Meaning |
+|---|---|
+| `Grabacion larga: 8 h` | Long recording is on, up to 8 hours |
+| `Grabacion larga: ERROR` | Canon's limits could not be changed. Do not count on long recording |
+| `Arreglando el video (1/2). No apagues la camara` | Repairing the video. Do not switch off |
+| `Video arreglado. Ya puedes apagar` | Repaired. You can switch off now |
+| `Video sin arreglar: usa Fix long videos` | Not repaired. Use *Fix long videos* in the menu |
+| `No se pudo arreglar` | Could not repair it. Use the computer tool below |
+
+### Options
+
+Press the trash button to open the Magic Lantern menu, then go to *Movie* → *Movie Tweaks*:
+
+- **Long recording**: maximum hours, or off.
+- **Auto-fix long videos**: repair after recording.
+- **Fix long videos**: repair every video over 4 GB in the current folder.
+- **Temperature log**: saves a `.CSV` file next to each video with the time, temperature and memory use.
+
+## If a long video does not play
+
+This happens if the camera was switched off before the repair. Copy the video to the computer, then:
+
+- **Windows**: download the `tools` folder and double-click `FIX-VIDEO.cmd`.
+- **macOS or Linux**: `python3 tools/fix-long-video.py INPUT.MOV OUTPUT.MOV`
+
+Both read the original and write a new copy, so you need free space for it.
+
+## Uninstall
+
+1. Connect the camera by USB without the card and press **Disable Custom Boot** in MLinstall.
+2. Format the card.
+
+## How it works
+
+Everything is changed in RAM while the camera is running. For Canon firmware 1.2.1, the patch:
+
+- raises the 64-bit file size limit, only if the card is exFAT
+- replaces the 29:59 constant
+- enlarges the frame index, which Canon sizes for 30 minutes, and packs it so that the video buffer keeps enough room
+- after recording, writes a corrected index with 64-bit positions, because Canon stores them in 32 bits
+
+The main code is in `src/movtweaks.c`, `src/movfix.c` and `src/movfix-core.h` inside the [patch](patches/).
+
+## Build from source
+
+`./build.sh` downloads Magic Lantern at the exact commit, applies the patch and builds it. With `arm-none-eabi-gcc` 13.2.1, the resulting `autoexec.bin` matches the tested one except for the build date and the checksum.
+
+## Credits and license
+
+Based on [Magic Lantern](https://www.magiclantern.fm/) ([magiclantern_simplified](https://github.com/reticulatedpines/magiclantern_simplified)) and on the [2000D port by Theo Koffeman](https://github.com/TheoKoffem/canon-2000d-magiclantern). See [CREDITS.md](CREDITS.md).
+
+License: [GNU GPL version 2](LICENSE). Most of the long-recording code and this documentation were written with AI (Claude).
+
+This is an unofficial project, not affiliated with or endorsed by Canon or the Magic Lantern team. Please do not report problems with this build to them. No Canon firmware is included, and please do not upload any here.

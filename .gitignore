@@ -1,0 +1,10 @@
+magiclantern_simplified/
+# Never commit: Canon firmware, ROM dumps, recordings
+*.BIN
+*.bin
+*.FIR
+*.fir
+*.MOV
+*.mov
+*.CSV
+*.zip
