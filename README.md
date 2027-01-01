@@ -42,7 +42,7 @@ Full HD takes about 20 GB per hour.
 2. Format the card as **exFAT** on the computer, with the name `EOS_DIGITAL`.
 3. In MLinstall, **Card** tab: under *Card Boot Flags*, press **Enable**.
 4. Take the card out of the computer. Connect the camera by USB **without the card**, switch it on, and in the **USB** tab press **Enable Custom Boot**. This changes one setting inside the camera.
-5. Download the zip from [Releases](../../releases). Extract it to the root of the card, so that `autoexec.bin` and the `ML` folder are at the top level.
+5. Download [canon-2000d-long-video-v4.1.zip](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/canon-2000d-long-video-v4.1.zip). Extract it to the root of the card, so that `autoexec.bin` and the `ML` folder are at the top level.
 6. Eject the card safely, put it in the camera and switch it on.
 
 In movie mode you should briefly see `Grabacion larga: 8 h` ("long recording: 8 h").
@@ -89,7 +89,7 @@ Press the trash button to open the Magic Lantern menu, then go to *Movie* → *M
 
 This happens if the camera was switched off before the repair. Copy the video to the computer, then:
 
-- **Windows**: download the `tools` folder and double-click `FIX-VIDEO.cmd`.
+- **Windows**: open the `tools` folder from the zip and double-click `FIX-VIDEO.cmd`.
 - **macOS or Linux**: `python3 tools/fix-long-video.py INPUT.MOV OUTPUT.MOV`
 
 Both read the original and write a new copy, so you need free space for it.
@@ -111,6 +111,8 @@ Everything is changed in RAM while the camera is running. For Canon firmware 1.2
 The main code is in `src/movtweaks.c`, `src/movfix.c` and `src/movfix-core.h` inside the [patch](patches/).
 
 ## Build from source
+
+The complete source code of this version is [here](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/magiclantern-2000D-long-video-v4.1-source.tar.xz).
 
 `./build.sh` downloads Magic Lantern at the exact commit, applies the patch and builds it. With `arm-none-eabi-gcc` 13.2.1, the resulting `autoexec.bin` matches the tested one except for the build date and the checksum.
 

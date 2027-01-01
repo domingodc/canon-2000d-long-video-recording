@@ -42,7 +42,7 @@ El vídeo Full HD ocupa unos 20 GB por hora.
 2. Formatea la tarjeta en el ordenador como **exFAT**, con el nombre `EOS_DIGITAL`.
 3. En MLinstall, pestaña **Card**: en *Card Boot Flags*, pulsa **Enable**.
 4. Saca la tarjeta del ordenador. Conecta la cámara por USB **sin la tarjeta**, enciéndela y, en la pestaña **USB**, pulsa **Enable Custom Boot**. Esto cambia un ajuste interno de la cámara.
-5. Descarga el zip desde [Releases](../../releases). Descomprímelo en la raíz de la tarjeta, de forma que `autoexec.bin` y la carpeta `ML` queden a la vista al abrirla.
+5. Descarga [canon-2000d-long-video-v4.1.zip](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/canon-2000d-long-video-v4.1.zip). Descomprímelo en la raíz de la tarjeta, de forma que `autoexec.bin` y la carpeta `ML` queden a la vista al abrirla.
 6. Expulsa la tarjeta con seguridad, ponla en la cámara y enciéndela.
 
 En modo vídeo debe aparecer un momento `Grabacion larga: 8 h`.
@@ -78,7 +78,7 @@ Pulsa el botón de la papelera para abrir el menú de Magic Lantern y entra en *
 
 Pasa si la cámara se apagó antes de la reparación. Copia el vídeo al ordenador y después:
 
-- **Windows**: descarga la carpeta `tools` y haz doble clic en `FIX-VIDEO.cmd`.
+- **Windows**: abre la carpeta `tools` del zip y haz doble clic en `FIX-VIDEO.cmd`.
 - **macOS o Linux**: `python3 tools/fix-long-video.py ENTRADA.MOV SALIDA.MOV`
 
 Los dos leen el original y crean una copia nueva, así que hace falta espacio libre para ella.
@@ -100,6 +100,8 @@ Todo se cambia en la memoria RAM con la cámara encendida. Para el firmware 1.2.
 El código principal está en `src/movtweaks.c`, `src/movfix.c` y `src/movfix-core.h`, dentro del [parche](patches/).
 
 ## Compilar
+
+El código fuente completo de esta versión está [aquí](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/magiclantern-2000D-long-video-v4.1-source.tar.xz).
 
 `./build.sh` descarga Magic Lantern en la versión exacta, aplica el parche y lo compila. Con `arm-none-eabi-gcc` 13.2.1, el `autoexec.bin` resultante es igual al probado salvo la fecha de compilación y la suma de comprobación.
 

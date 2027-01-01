@@ -8,3 +8,4 @@ magiclantern_simplified/
 *.mov
 *.CSV
 *.zip
+!download/*.zip
