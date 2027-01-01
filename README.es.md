@@ -19,12 +19,12 @@ No reescribe el firmware de Canon. El programa se carga desde la tarjeta SD cada
 |---|---|
 | Un archivo de 43 min 39 s, 14,9 GB (versión anterior, v3) | Funciona. Se paró a mano, y todos los fotogramas se leen tras la reparación |
 | Un archivo de 21 minutos (v4.1) | Funciona. La propia cámara reparó el archivo, sin errores de lectura |
-| Una grabación más larga con la v4.1 | En curso. El resultado se añadirá aquí |
+| Un archivo de 2 h 42 min, 55,6 GB (v4.1) | Funciona. La propia cámara reparó el archivo en menos de 5 segundos. Solo se han comprobado la cabecera y el índice, no todos los fotogramas |
 | v4.2, que solo añade a la v4.1 el ajuste de idioma | **Todavía sin probar en una cámara** |
 | 8 horas | **Sin probar en una cámara**, solo simulado en el ordenador |
 | Otras velocidades de fotogramas y otras tarjetas | Sin probar |
 
-En la grabación de 43 minutos, la temperatura que muestra Magic Lantern pasó de 24 °C a 41 °C y se estaba estabilizando.
+En la grabación de 2 h 42 min, la temperatura que muestra Magic Lantern pasó de 13 °C a 43 °C en la primera hora y después casi no subió, con un máximo de 45 °C. En un sitio más cálido se calentará más.
 
 ## Qué necesitas
 

@@ -19,12 +19,12 @@ Canon's firmware is not rewritten. The program loads from the SD card each time 
 |---|---|
 | One file of 43 min 39 s, 14.9 GB (earlier version, v3) | Works. Stopped by hand, every frame readable after the repair |
 | One file of 21 minutes (v4.1) | Works. The camera repaired the file itself, no read errors |
-| A longer recording with v4.1 | In progress. The result will be added here |
+| One file of 2 h 42 min, 55.6 GB (v4.1) | Works. The camera repaired the file itself in under 5 seconds. Only the header and index were checked, not every frame |
 | v4.2, which only adds the language setting to v4.1 | **Not tested on a camera yet** |
 | 8 hours | **Not tested on a camera**, only simulated on a computer |
 | Other frame rates, other cards | Not tested |
 
-In the 43-minute recording the temperature shown by Magic Lantern went from 24 °C to 41 °C, and was levelling off.
+In the 2 h 42 min recording, the temperature shown by Magic Lantern went from 13 °C to 43 °C in the first hour and then stayed almost level, with a maximum of 45 °C. In a warmer place it will get hotter.
 
 ## What you need
 
