@@ -20,7 +20,7 @@ Canon's firmware is not rewritten. The program loads from the SD card each time 
 | One file of 43 min 39 s, 14.9 GB (earlier version, v3) | Works. Stopped by hand, every frame readable after the repair |
 | One file of 21 minutes (v4.1) | Works. The camera repaired the file itself, no read errors |
 | One file of 2 h 42 min, 55.6 GB (v4.1) | Works. The camera repaired the file itself in under 5 seconds. Only the header and index were checked, not every frame |
-| v4.2, which only adds the language setting to v4.1 | **Not tested on a camera yet** |
+| A short recording (v4.3) | Works. The recording code is the same as in v4.1 |
 | 8 hours | **Not tested on a camera**, only simulated on a computer |
 | Other frame rates, other cards | Not tested |
 
@@ -44,13 +44,13 @@ Full HD takes about 20 GB per hour.
 3. In MLinstall, **Card** tab: under *Card Boot Flags*, press **Enable**.
 4. Take the card out of the computer. Connect the camera by USB **without the card**, switch it on, and in the **USB** tab press **Enable Custom Boot**. This changes one setting inside the camera.
 5. Download one version:
-   - [v4.1](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/canon-2000d-long-video-v4.1.zip): tested on a camera. Messages only in Spanish.
-   - [v4.2](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/canon-2000d-long-video-v4.2.zip): the same, plus messages in English or Spanish. Not tested on a camera yet.
+   - [v4.3](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/canon-2000d-long-video-v4.3.zip) (recommended): messages in English or Spanish, and a logo on the screen that you can change or remove. Only tested with a short recording.
+   - [v4.1](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/canon-2000d-long-video-v4.1.zip): the version used for the longest test. Messages only in Spanish, no logo.
 
    Extract it to the root of the card, so that `autoexec.bin` and the `ML` folder are at the top level.
 6. Eject the card safely, put it in the camera and switch it on.
 
-In movie mode you should briefly see `Grabacion larga: 8 h` ("long recording: 8 h"). In v4.2 you can [change the language](#change-the-language-of-the-messages).
+In movie mode you should briefly see `Grabacion larga: 8 h` ("long recording: 8 h"). In v4.3 you can [change the language](#change-the-language-of-the-messages).
 
 If the camera freezes, take the battery out. Without the card, it starts as a normal Canon.
 
@@ -70,7 +70,7 @@ The longest time allowed depends on the frame rate: 8 h at 24 or 25 fps, 6 h at 
 
 ### Change the language of the messages
 
-From **v4.2**, the messages of this project can be shown in Spanish or English. They start in Spanish. To change them:
+In **v4.3**, the messages of this project can be shown in Spanish or English. They start in Spanish. To change them:
 
 1. In movie mode, press the trash button to open the Magic Lantern menu.
 2. Go to *Movie* → *Movie Tweaks* → **Idioma / Language**.
@@ -78,7 +78,7 @@ From **v4.2**, the messages of this project can be shown in Spanish or English. 
 
 This also changes the column titles of the temperature log. It does not change Canon's menus or the rest of Magic Lantern, which is in English. In v4.1 the messages are only in Spanish.
 
-| Spanish | English (v4.2) | Meaning |
+| Spanish | English (v4.3) | Meaning |
 |---|---|---|
 | `Grabacion larga: 8 h` | `Long recording: 8 h` | Long recording is on, up to 8 hours |
 | `Grabacion larga: ERROR` | `Long recording: ERROR` | Canon's limits could not be changed. Do not count on long recording |
@@ -86,6 +86,19 @@ This also changes the column titles of the temperature log. It does not change C
 | `Video arreglado. Ya puedes apagar` | `Video fixed. You can turn off now` | Repaired |
 | `Video sin arreglar: usa Fix long videos` | `Video not fixed: use Fix long videos` | Not repaired. Use *Fix long videos* in the menu |
 | `No se pudo arreglar` | `Could not fix the video` | Use the computer tool below |
+
+### The logo on the screen
+
+v4.3 shows a small logo at the bottom right of the movie screen. Its dot is white when the camera is not recording and blinks red while it records. **It is not recorded in the video.**
+
+![Simulated screen with the logo at the bottom right](logo/screen-preview.png)
+
+*Simulated image, not a photo of the camera.*
+
+- **Remove it**: in the Magic Lantern menu, turn off *Overlay* → *Logo*, or delete `ML/data/LOGO.BMP` from the card.
+- **Use your own**: replace `ML/data/LOGO.BMP`. It must be an uncompressed 8-bit BMP of up to 230 × 54 pixels, using the camera's colors. With Python and Pillow installed, these programs from the [logo](logo/) folder create it:
+  - `python3 logo.py picture.png LOGO.BMP`: a logo without the dot.
+  - `python3 logo-dot.py idle.png recording.png LOGO.BMP`: a logo with the dot, from two pictures.
 
 ### Options
 
@@ -95,7 +108,7 @@ Press the trash button to open the Magic Lantern menu, then go to *Movie* → *M
 - **Auto-fix long videos**: repair after recording.
 - **Fix long videos**: repair every video over 4 GB in the current folder.
 - **Temperature log**: saves a `.CSV` file next to each video with the time, temperature and memory use.
-- **Idioma / Language** (v4.2): language of the messages.
+- **Idioma / Language** (v4.3): language of the messages.
 
 ## If a long video does not play
 
@@ -124,9 +137,9 @@ The main code is in `src/movtweaks.c`, `src/movfix.c` and `src/movfix-core.h` in
 
 ## Build from source
 
-Complete source code: [v4.1](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/magiclantern-2000D-long-video-v4.1-source.tar.xz), [v4.2](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/magiclantern-2000D-long-video-v4.2-source.tar.xz).
+Complete source code: [v4.3](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/magiclantern-2000D-long-video-v4.3-source.tar.xz), [v4.1](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/magiclantern-2000D-long-video-v4.1-source.tar.xz). Version 4.2 is also in the [download](download/) folder; it was never tested on a camera.
 
-`./build.sh` downloads Magic Lantern at the exact commit, applies the v4.2 patch and builds it. Use `./build.sh 4.1` for v4.1. With `arm-none-eabi-gcc` 13.2.1, the resulting `autoexec.bin` matches the published one except for the build date and the checksum.
+`./build.sh` downloads Magic Lantern at the exact commit, applies the v4.3 patch and builds it. The logo is not part of the build: copy `logo/LOGO.BMP` to `ML/data/`. Use `./build.sh 4.1` for v4.1. With `arm-none-eabi-gcc` 13.2.1, the resulting `autoexec.bin` matches the published one except for the build date and the checksum.
 
 ## Credits and license
 

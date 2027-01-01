@@ -2,7 +2,7 @@
 # Downloads Magic Lantern at the exact base commit, applies the patch and builds the card files.
 # Debian/Ubuntu: sudo apt install git make zip gcc gcc-arm-none-eabi libnewlib-arm-none-eabi python3 python3-docutils
 set -euo pipefail
-VERSION=${1:-4.2}   # 4.1 or 4.2
+VERSION=${1:-4.3}   # 4.1, 4.2 or 4.3
 cd "$(dirname "$0")"
 COMMIT=142472e95054d73640f50789ac0fd66325499d82
 DIR=magiclantern_simplified
