@@ -1,2 +1,4 @@
 8c27c96744bf4242f62572ac3980bd2f42067d083f800faf78522edf018e4fb9  canon-2000d-long-video-v4.1.zip
+a7fcfb19af4c15637bd98399eb0f85e64ff98c1663b55ef146e846f8c59fafef  canon-2000d-long-video-v4.2.zip
 ce094bf7dd4b82cacfe8ab36ef540a88bb6db2e3bef137753ed5cb450b8a7f2f  magiclantern-2000D-long-video-v4.1-source.tar.xz
+a7ed460c31e3446d185d0c0f4ec1b8069264e109019a332c11b4e922b226adcf  magiclantern-2000D-long-video-v4.2-source.tar.xz

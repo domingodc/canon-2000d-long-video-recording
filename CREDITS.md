@@ -8,10 +8,11 @@
 
 ## Modified files (GPL v2, section 2a)
 
-The patch in `patches/` contains every change to Magic Lantern. On top of the 2000D port, these files were changed or added between 2026-12-31 and 2027-01-01:
+Each patch in `patches/` contains every change to Magic Lantern. On top of the 2000D port, these files were changed or added between 2026-12-31 and 2027-01-01:
 
 - `src/movtweaks.c`: long recording
 - `src/movfix.c`, `src/movfix-core.h` (new): index repair and temperature log
+- `src/movfix.h` (new in v4.2): language of the messages
 - `src/bitrate.c`: elapsed time on screen
 - `src/debug.c`, `platform/2000D.121/consts.h`: ROM backup reads the right region
 - `platform/2000D.121/features.h`: enabled features for this build

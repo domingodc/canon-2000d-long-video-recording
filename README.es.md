@@ -18,8 +18,9 @@ No reescribe el firmware de Canon. El programa se carga desde la tarjeta SD cada
 | Prueba, Full HD a 25 fps | Resultado |
 |---|---|
 | Un archivo de 43 min 39 s, 14,9 GB (versión anterior, v3) | Funciona. Se paró a mano, y todos los fotogramas se leen tras la reparación |
-| Un archivo de 21 minutos (esta versión, v4.1) | Funciona. La propia cámara reparó el archivo, sin errores de lectura |
+| Un archivo de 21 minutos (v4.1) | Funciona. La propia cámara reparó el archivo, sin errores de lectura |
 | Una grabación más larga con la v4.1 | En curso. El resultado se añadirá aquí |
+| v4.2, que solo añade a la v4.1 el ajuste de idioma | **Todavía sin probar en una cámara** |
 | 8 horas | **Sin probar en una cámara**, solo simulado en el ordenador |
 | Otras velocidades de fotogramas y otras tarjetas | Sin probar |
 
@@ -42,7 +43,11 @@ El vídeo Full HD ocupa unos 20 GB por hora.
 2. Formatea la tarjeta en el ordenador como **exFAT**, con el nombre `EOS_DIGITAL`.
 3. En MLinstall, pestaña **Card**: en *Card Boot Flags*, pulsa **Enable**.
 4. Saca la tarjeta del ordenador. Conecta la cámara por USB **sin la tarjeta**, enciéndela y, en la pestaña **USB**, pulsa **Enable Custom Boot**. Esto cambia un ajuste interno de la cámara.
-5. Descarga [canon-2000d-long-video-v4.1.zip](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/canon-2000d-long-video-v4.1.zip). Descomprímelo en la raíz de la tarjeta, de forma que `autoexec.bin` y la carpeta `ML` queden a la vista al abrirla.
+5. Descarga una de las dos versiones:
+   - [v4.1](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/canon-2000d-long-video-v4.1.zip): probada en una cámara. Avisos solo en español.
+   - [v4.2](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/canon-2000d-long-video-v4.2.zip): igual, pero con los avisos en español o en inglés. Todavía sin probar en una cámara.
+
+   Descomprímela en la raíz de la tarjeta, de forma que `autoexec.bin` y la carpeta `ML` queden a la vista al abrirla.
 6. Expulsa la tarjeta con seguridad, ponla en la cámara y enciéndela.
 
 En modo vídeo debe aparecer un momento `Grabacion larga: 8 h`.
@@ -65,6 +70,16 @@ El tiempo máximo depende de los fotogramas por segundo: 8 h a 24 o 25 fps, 6 h 
 
 Si sale `Grabacion larga: ERROR`, no se han podido cambiar los límites de Canon: no cuentes con la grabación larga.
 
+### Cambiar el idioma de los avisos
+
+Desde la **v4.2**, los avisos de este proyecto pueden salir en español o en inglés. Vienen en español. Para cambiarlos:
+
+1. En modo vídeo, pulsa el botón de la papelera para abrir el menú de Magic Lantern.
+2. Entra en *Movie* → *Movie Tweaks* → **Idioma / Language**.
+3. Elige **Espanol** o **English**.
+
+También cambia los títulos del historial de temperatura. No cambia los menús de Canon ni el resto de Magic Lantern, que está en inglés. En inglés, el aviso para poder apagar es `Video fixed. You can turn off now`.
+
 ### Opciones
 
 Pulsa el botón de la papelera para abrir el menú de Magic Lantern y entra en *Movie* → *Movie Tweaks*:
@@ -73,6 +88,7 @@ Pulsa el botón de la papelera para abrir el menú de Magic Lantern y entra en *
 - **Auto-fix long videos**: reparar al terminar de grabar.
 - **Fix long videos**: reparar todos los vídeos de más de 4 GB de la carpeta actual.
 - **Temperature log**: guarda junto a cada vídeo un archivo `.CSV` con la hora, la temperatura y la memoria usada.
+- **Idioma / Language** (v4.2): idioma de los avisos.
 
 ## Si un vídeo largo no se reproduce
 
@@ -101,9 +117,9 @@ El código principal está en `src/movtweaks.c`, `src/movfix.c` y `src/movfix-co
 
 ## Compilar
 
-El código fuente completo de esta versión está [aquí](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/magiclantern-2000D-long-video-v4.1-source.tar.xz).
+Código fuente completo: [v4.1](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/magiclantern-2000D-long-video-v4.1-source.tar.xz), [v4.2](https://github.com/domingodc/canon-2000d-long-video-recording/raw/main/download/magiclantern-2000D-long-video-v4.2-source.tar.xz).
 
-`./build.sh` descarga Magic Lantern en la versión exacta, aplica el parche y lo compila. Con `arm-none-eabi-gcc` 13.2.1, el `autoexec.bin` resultante es igual al probado salvo la fecha de compilación y la suma de comprobación.
+`./build.sh` descarga Magic Lantern en la versión exacta, aplica el parche de la v4.2 y lo compila. Para la v4.1, usa `./build.sh 4.1`. Con `arm-none-eabi-gcc` 13.2.1, el `autoexec.bin` resultante es igual al publicado salvo la fecha de compilación y la suma de comprobación.
 
 ## Créditos y licencia
 
